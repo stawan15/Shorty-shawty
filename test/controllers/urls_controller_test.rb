@@ -4,7 +4,7 @@ class UrlsControllerTest < ActionDispatch::IntegrationTest
   test "GET / renders the home page without guest alias controls" do
     get root_path
     assert_response :success
-    assert_includes response.body, "Custom aliases are available after sign in."
+    assert_includes response.body, "Create a free account to save links, track analytics, and use custom aliases."
     refute_includes response.body, 'name="url[short_code]"'
     refute_includes response.body, 'id="alias-row"'
   end
@@ -20,7 +20,7 @@ class UrlsControllerTest < ActionDispatch::IntegrationTest
 
     follow_redirect!
     assert_response :success
-    assert_includes response.body, "Short link ready"
+    assert_includes response.body, "Your short link is ready"
     assert_includes response.body, "Copy"
     assert_includes response.body, created_url.short_code
   end
