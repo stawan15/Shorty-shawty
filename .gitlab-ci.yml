@@ -1,0 +1,13 @@
+stages:
+  - deploy
+
+deploy:
+  stage: deploy
+  tags:
+    - self-hosted
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "develop" && $DOKKU_APP && $DOKKU_HOST'
+    - if: '$CI_COMMIT_BRANCH =~ /^feature\// && $DOKKU_APP && $DOKKU_HOST'
+  script:
+    - git remote add dokku "dokku@$DOKKU_HOST:$DOKKU_APP" 2>/dev/null || true
+    - git push dokku HEAD:main --force
